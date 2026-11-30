@@ -7,8 +7,14 @@ public class DequeEX {
         // Creating Deque using the ArrayDeque class
         Deque<Integer> numbers = new ArrayDeque<>();
 
+        Deque<String> pilha = new ArrayDeque<>();
+
+        pilha.push("A");
+        pilha.push("B");
+        pilha.push("C");// adiciona no inicio da deque
+
         // add elements to the Deque
-        numbers.offer(1);
+        numbers.offer(1); // adiciona na calda.
         numbers.offerLast(2);
         numbers.offerFirst(3);
         System.out.println("Deque: " + numbers);

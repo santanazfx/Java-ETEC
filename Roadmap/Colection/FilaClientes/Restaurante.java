@@ -1,7 +1,7 @@
 package Colection.FilaClientes;
 
 import java.util.*;
-import java.util.Comparator;
+
 
 public class Restaurante {
     private Queue<Pedido> pedidos = new PriorityQueue<>(new ComparatorPedido());

@@ -52,8 +52,8 @@ public class Biblioteca {
     }
 
     public boolean adicinarClienteFila(Cliente cliente){
-        if (filaClientes.contains(cliente)){ throw new IllegalArgumentException("Cliente ja esta na fila");}
-       else{return filaClientes.offer(cliente);}
+        if (filaClientes.contains(cliente)) throw new IllegalArgumentException("Cliente ja esta na fila");
+       else return filaClientes.offer(cliente);
     }
     public Cliente verProximoCliente(){
         return filaClientes.peek(); //vai so ver quem e  cliente sem removelo!
@@ -69,7 +69,6 @@ public class Biblioteca {
         if(!livrosPorIsbn.containsKey(venda.getLivro().getIsbn())) throw new IllegalArgumentException("Livro nao existe na Biblioteca");
         if (realizarVenda.size() >= 10) realizarVenda.pollFirst();
         if (filaClientes.isEmpty()) throw new IllegalArgumentException("Fila de clientes vazia.");
-
         venda.setCliente(filaClientes.poll());
         livrosPorIsbn.remove(venda.getLivro().getIsbn());
         livros.remove(venda.getLivro());

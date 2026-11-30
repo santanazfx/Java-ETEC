@@ -20,13 +20,13 @@ public enum NivelRisco {
         }
     };
 
-    private final int valoRisco;
+    private final Integer valoRisco;
 
-    public int getValoRisco() {
+    public Integer getValoRisco() {
         return valoRisco;
     }
 
-    NivelRisco(int valorRisco) {
+    NivelRisco(Integer valorRisco) {
         this.valoRisco = valorRisco;
     }
 
