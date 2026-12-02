@@ -57,7 +57,6 @@ public class QueueBBQ {
 
 // Comparador de multiplos campos
         class StudentComparator implements Comparator<Student>{
-
             public int compare(Student s1, Student s2) {
                 return s1.getAge().compareTo(s2.getAge());
             }
@@ -91,7 +90,7 @@ public class QueueBBQ {
 
 //        while (!ordemIsbn.isEmpty()){
 //            System.out.println(ordemIsbn.poll());
-//        }
+//        } tem que ser usado na priqueue pois respeita ordenacao binaria nesse carai
 //        System.out.println("++++++++");
 //        for(Livro livros : ordemIsbn){
 //            System.out.println(livros);

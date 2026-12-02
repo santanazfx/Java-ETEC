@@ -16,7 +16,7 @@ public class DequeEX {
         // add elements to the Deque
         numbers.offer(1); // adiciona na calda.
         numbers.offerLast(2);
-        numbers.offerFirst(3);
+        numbers.offerFirst(3);// basicamente inutil
         System.out.println("Deque: " + numbers);
 
         // Access elements of the Deque

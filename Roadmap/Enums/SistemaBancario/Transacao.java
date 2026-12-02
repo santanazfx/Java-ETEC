@@ -55,7 +55,7 @@ public class Transacao {
 
 
 
-   static class ComparatorTransacao implements Comparator<Transacao>{
+    static class ComparatorTransacao implements Comparator<Transacao>{
        @Override
        public int compare(Transacao o1, Transacao o2) {
            if (o1.nivelRisco == o2.nivelRisco) {
