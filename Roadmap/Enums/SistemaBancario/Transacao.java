@@ -7,11 +7,21 @@ public class Transacao {
     private double valor;
     private NivelRisco nivelRisco;
     private TipoTransacao tipoTransacao;
-    private Integer identificador;
+    private ContaBancaria origem;
+    private ContaBancaria destino;
+    private long identificador;
+
     private Date date = new Date();
 
 
-
+    public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao,ContaBancaria origem, ContaBancaria destino , long identificador) {
+        this.valor = valor;
+        this.nivelRisco = nivelRisco;
+        this.tipoTransacao = tipoTransacao;
+        this.identificador = identificador;
+        this.destino = destino;
+        this.origem = origem;
+    }
 
     public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, Integer identificador) {
         this.valor = valor;
@@ -19,6 +29,22 @@ public class Transacao {
         this.tipoTransacao = tipoTransacao;
         this.identificador = identificador;
 
+    }
+
+    public ContaBancaria getOrigem() {
+        return origem;
+    }
+
+    public ContaBancaria getDestino() {
+        return destino;
+    }
+
+    public void setOrigem(ContaBancaria origem) {
+        this.origem = origem;
+    }
+
+    public void setDestino(ContaBancaria destino) {
+        this.destino = destino;
     }
 
     public double getValor() {
@@ -45,11 +71,11 @@ public class Transacao {
         this.tipoTransacao = tipoTransacao;
     }
 
-    public Integer getIdentificador() {
+    public long getIdentificador() {
         return identificador;
     }
 
-    public void setIdentificador(Integer identificador) {
+    public void setIdentificador(long identificador) {
         this.identificador = identificador;
     }
 
