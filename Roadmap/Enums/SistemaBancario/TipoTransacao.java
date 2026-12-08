@@ -1,10 +1,10 @@
 package Enums.SistemaBancario;
 
 public enum TipoTransacao {
-    DEPOSITO("Deposito",true){
+    DEPOSITO("Deposito",true) {
         @Override
         double taxaOperacao(double valor) {
-            return valor - valor * 0.03;
+            return 0;
         }
     },
     TRANSFERENCIA("Transferencia",false){
@@ -16,13 +16,13 @@ public enum TipoTransacao {
     SAQUE("Saque",false){
         @Override
         double taxaOperacao(double valor) {
-            return valor - valor * 0.05;
+            return valor - valor * 0.02;
         }
     },
     PAGAMENTO("Pagamento",false){
         @Override
         double taxaOperacao(double valor) {
-            return valor - valor * 0.05;
+            return valor - valor * 0.03;
         }
     };
 

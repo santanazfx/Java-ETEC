@@ -23,7 +23,7 @@ public class Transacao {
         this.origem = origem;
     }
 
-    public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, Integer identificador) {
+    public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, long identificador) {
         this.valor = valor;
         this.nivelRisco = nivelRisco;
         this.tipoTransacao = tipoTransacao;
@@ -90,6 +90,18 @@ public class Transacao {
            return o2.nivelRisco.getValoRisco().compareTo(o1.nivelRisco.getValoRisco());
        }
    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Transacao transacao = (Transacao) o;
+        return Double.compare(valor, transacao.valor) == 0 && identificador == transacao.identificador && nivelRisco == transacao.nivelRisco && tipoTransacao == transacao.tipoTransacao && Objects.equals(origem, transacao.origem) && Objects.equals(destino, transacao.destino) && Objects.equals(date, transacao.date);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(valor, nivelRisco, tipoTransacao, origem, destino, identificador, date);
+    }
 
     @Override
     public String toString() {

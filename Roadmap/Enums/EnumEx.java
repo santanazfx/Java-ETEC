@@ -16,6 +16,8 @@ public class EnumEx {
         System.out.println(MesesDoAno.JANEIRO.normalize());
 
         EnumSet enumSet = EnumSet.of(MesesDoAno.JANEIRO, MesesDoAno.FEVEREIRO); //Da pra escolher quais onst vao pro set
+        //    EnumSet<TipoTransacao> enumSet = EnumSet.allOf(TipoTransacao.class); // .class adiciona todos !!
+
 
         EnumMap<MesesDoAno, String> enumMap = new EnumMap<>(MesesDoAno.class);
         enumMap.put(MesesDoAno.FEVEREIRO, "Fevereiro");

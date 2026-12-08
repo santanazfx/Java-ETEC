@@ -1,22 +1,31 @@
 package Enums.SistemaBancario;
 
-
+import java.util.Scanner;
 import java.util.*;
 
 
 public class Banco {
+    Scanner sc = new Scanner(System.in);
     private Deque<Transacao> historicoTransacao = new ArrayDeque<>();
     private Deque<Transacao> historicoTransacaoConta = new ArrayDeque<>();
     private Queue<Transacao> transacaoAnalise = new PriorityQueue<>(new Transacao.ComparatorTransacao());
 
 
 
+    public void Autentica(Transacao transacao, ContaBancaria conta){
+        if (transacao.getNivelRisco() == NivelRisco.ALTO) {
+            System.out.print("Insira a senha: ");
+            String senhaDigitada = sc.nextLine();
+            if (!conta.validarSenha(senhaDigitada)) throw new IllegalArgumentException("Erro, senha incorreta.");
+        }
+    }
+
     public void TransacaoAnalise(Transacao transacao) { //metodo pra inserir a transacao na lista
         transacaoAnalise.offer(transacao);
     }
 
 
-    public void HistoricoTran(Transacao transacao){ // metodo pra adicionar/exibir as transacoes
+    public void AdicionarHistoricoTran(Transacao transacao){ // metodo pra adicionar/exibir as transacoes
         historicoTransacao.push(transacao);
     }
 
@@ -30,17 +39,17 @@ public class Banco {
         while (iterator.hasNext()){
             Transacao transacao = iterator.next();
             if (transacao.getOrigem() == conta || transacao.getDestino() == conta) {
-                historicoTransacaoConta.push(iterator.next());
+                historicoTransacaoConta.push(transacao);
                 if (historicoTransacaoConta.size() >= 10) break;
             }
         }
-            return historicoTransacaoConta;
+        return historicoTransacaoConta;
     }
 
 
     //historico de trn e AQUI.
     public void AnaliseTransacoes(ContaBancaria conta){ //metodo pra exibir as Analises
-        while (transacaoAnalise.isEmpty()){
+        while (!transacaoAnalise.isEmpty()){
             System.out.println(transacaoAnalise.poll());
         }
     }

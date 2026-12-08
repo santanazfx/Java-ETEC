@@ -1,6 +1,8 @@
 package Enums.SistemaBancario;
 
+
 public enum NivelRisco {
+
     BAIXO(0){
         @Override
         String verificaManual() {
@@ -10,7 +12,7 @@ public enum NivelRisco {
     MEDIO(1){
         @Override
         String verificaManual() {
-            return "Necessario Verificacao"; // adicionar verificacao de valor for alto
+            return "Verificacao nao necessaria"; // adicionar verificacao de valor for alto
         }
     },
     ALTO(2){
@@ -31,4 +33,6 @@ public enum NivelRisco {
     }
 
     abstract String verificaManual();
+
 }
+
