@@ -12,7 +12,7 @@ public enum NivelRisco {
     MEDIO(1){
         @Override
         String verificaManual() {
-            return "Verificacao nao necessaria"; // adicionar verificacao de valor for alto
+            return "Alto valor. Verificacao necessaria"; // adicionar verificacao de valor for alto
         }
     },
     ALTO(2){

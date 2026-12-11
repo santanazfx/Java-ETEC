@@ -10,17 +10,18 @@ public class Transacao {
     private ContaBancaria origem;
     private ContaBancaria destino;
     private long identificador;
-
     private Date date = new Date();
 
 
-    public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao,ContaBancaria origem, ContaBancaria destino , long identificador) {
+
+    public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, ContaBancaria origem, ContaBancaria destino , long identificador) {
         this.valor = valor;
         this.nivelRisco = nivelRisco;
         this.tipoTransacao = tipoTransacao;
         this.identificador = identificador;
         this.destino = destino;
         this.origem = origem;
+
     }
 
     public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, long identificador) {

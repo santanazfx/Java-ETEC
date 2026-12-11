@@ -50,7 +50,7 @@ public class ContaBancaria {
         if (transacao.getTipoTransacao() != TipoTransacao.DEPOSITO) throw new IllegalArgumentException("E apenas possivel realizar depositos.");
         if(transacao.getValor() <= 0) throw new IllegalArgumentException("Erro ao depositar valor negativo.");
         banco.Autentica(transacao, this);
-        setSaldo(saldo + TipoTransacao.DEPOSITO.taxaOperacao(transacao.getValor()));
+        setSaldo(saldo + transacao.getValor());
         banco.AdicionarHistoricoTran(transacao);
         banco.TransacaoAnalise(transacao);
     }
@@ -69,7 +69,7 @@ public class ContaBancaria {
         if(transacao.getDestino() == transacao.getOrigem() || transacao.getValor() <= 0 || transacao.getValor() > saldo || transacao.getDestino() == null
                 || transacao.getOrigem() == null) throw new IllegalArgumentException("Erro ao Tranferir");
         banco.Autentica(transacao, this);
-        transacao.getOrigem().setSaldo(getSaldo() - transacao.getValor());
+        transacao.getOrigem().setSaldo(saldo - transacao.getValor());
         transacao.getDestino().setSaldo(transacao.getDestino().getSaldo() + TipoTransacao.TRANSFERENCIA.taxaOperacao(transacao.getValor()));
         banco.AdicionarHistoricoTran(transacao);
         banco.TransacaoAnalise(transacao);

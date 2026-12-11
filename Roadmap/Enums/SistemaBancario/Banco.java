@@ -1,5 +1,6 @@
 package Enums.SistemaBancario;
 
+
 import java.util.Scanner;
 import java.util.*;
 
@@ -13,8 +14,8 @@ public class Banco {
 
 
     public void Autentica(Transacao transacao, ContaBancaria conta){
-        if (transacao.getNivelRisco() == NivelRisco.ALTO) {
-            System.out.print("Insira a senha: ");
+        if (transacao.getNivelRisco() == NivelRisco.ALTO || transacao.getNivelRisco() == NivelRisco.MEDIO && transacao.getValor() >= 2500) {
+            System.out.print(transacao.getNivelRisco().verificaManual() + "\nInsira a senha:");
             String senhaDigitada = sc.nextLine();
             if (!conta.validarSenha(senhaDigitada)) throw new IllegalArgumentException("Erro, senha incorreta.");
         }
