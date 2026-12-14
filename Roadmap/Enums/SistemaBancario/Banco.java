@@ -1,15 +1,17 @@
 package Enums.SistemaBancario;
 
 
-import java.util.Scanner;
+
 import java.util.*;
 
 
 public class Banco {
-    Scanner sc = new Scanner(System.in);
+    private Scanner sc = new Scanner(System.in);
     private Deque<Transacao> historicoTransacao = new ArrayDeque<>();
+    private Map<Long, ContaBancaria> contasBancarias = new HashMap<>();
     private Deque<Transacao> historicoTransacaoConta = new ArrayDeque<>();
     private Queue<Transacao> transacaoAnalise = new PriorityQueue<>(new Transacao.ComparatorTransacao());
+
 
 
 
@@ -53,6 +55,21 @@ public class Banco {
         while (!transacaoAnalise.isEmpty()){
             System.out.println(transacaoAnalise.poll());
         }
+    }
+
+    public void adicionarConta(ContaBancaria conta){
+        if (contasBancarias.containsKey(conta.getNumero())) throw new IllegalArgumentException("Erro ao criar conta");
+        contasBancarias.put(conta.getNumero(),conta);
+    }
+
+    public void removerConta(long numero){
+        if (!contasBancarias.containsKey(numero)) throw new IllegalArgumentException("Erro ao deletar conta");
+        contasBancarias.remove(numero);
+    }
+
+    public ContaBancaria buscarContas(long numero){
+        if (!contasBancarias.containsKey(numero)) throw new IllegalArgumentException("Erro ao buscar conta");
+        return contasBancarias.get(numero);
     }
 
 

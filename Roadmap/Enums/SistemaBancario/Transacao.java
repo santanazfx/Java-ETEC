@@ -21,7 +21,6 @@ public class Transacao {
         this.identificador = identificador;
         this.destino = destino;
         this.origem = origem;
-
     }
 
     public Transacao(double valor, NivelRisco nivelRisco, TipoTransacao tipoTransacao, long identificador) {
@@ -29,7 +28,6 @@ public class Transacao {
         this.nivelRisco = nivelRisco;
         this.tipoTransacao = tipoTransacao;
         this.identificador = identificador;
-
     }
 
     public ContaBancaria getOrigem() {

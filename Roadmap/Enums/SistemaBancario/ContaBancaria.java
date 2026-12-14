@@ -1,7 +1,7 @@
 package Enums.SistemaBancario;
 
 public class ContaBancaria {
-    private String numero;
+    private long numero;
     private String titular;
     private double saldo;
     private Banco banco;
@@ -9,7 +9,7 @@ public class ContaBancaria {
 
     //adicionar senha pra integrar com o nivel de risco dps
 
-    public ContaBancaria(String numero, String titular, String senha, Banco banco) {
+    public ContaBancaria(long numero, String titular, String senha, Banco banco) {
         this.numero = numero;
         this.titular = titular;
         this.senha = senha;
@@ -34,11 +34,11 @@ public class ContaBancaria {
         return titular;
     }
 
-    public String getNumero() {
+    public long getNumero() {
         return numero;
     }
 
-    public void setNumero(String numero) {
+    public void setNumero(long numero) {
         this.numero = numero;
     }
 
@@ -58,7 +58,7 @@ public class ContaBancaria {
         if (transacao.getTipoTransacao() != TipoTransacao.SAQUE) throw new IllegalArgumentException("E apenas possivel realizar saques.");
         if(transacao.getValor() <= 0 || transacao.getValor() > saldo) throw new IllegalArgumentException("Erro ao sacar valor invalido.");
         banco.Autentica(transacao, this);
-        setSaldo(saldo - TipoTransacao.SAQUE.taxaOperacao(transacao.getValor()));
+        setSaldo(saldo - transacao.getValor());
         banco.AdicionarHistoricoTran(transacao);
         banco.TransacaoAnalise(transacao);
     }
@@ -84,4 +84,13 @@ public class ContaBancaria {
         banco.TransacaoAnalise(transacao); //tem que pegar o objeto conta bancaria pra adicionar e n ser global
     }
 
+    @Override
+    public String toString() {
+        return "ContaBancaria{" +
+                "numero=" + numero +
+                ", titular='" + titular + '\'' +
+                ", saldo=" + saldo +
+                ", senha='" + senha + '\'' +
+                '}';
+    }
 }

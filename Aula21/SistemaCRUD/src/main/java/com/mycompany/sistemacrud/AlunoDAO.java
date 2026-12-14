@@ -47,15 +47,15 @@ public class AlunoDAO {
     public void atualizar(int id, String nome, String email) throws SQLException {
         String sql = "UPDATE Alunos SET nome = ?, email = ? WHERE id = ?";
 
-        Connection con = TestConexao.conectar();
-        PreparedStatement ps = con.prepareStatement(sql);
-        ps.setString(1, nome);
-        ps.setString(2, email);
-        ps.setInt(3, id);
-        ps.executeUpdate();
-
-        ps.close();
-        con.close();
+        try(Connection con = TestConexao.conectar()) {
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setString(1, nome);
+            ps.setString(2, email);
+            ps.setInt(3, id);
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new SQLException("Erro ao atualizar");
+        }
     }
 
     // DELETE: apaga o aluno com esse id
